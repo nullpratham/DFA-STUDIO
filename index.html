@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="DFA Studio: create, validate, visualize and simulate deterministic finite automata.">
+<title>DFA Studio | Automata Workbench</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-icon">δ</span><span>DFA Studio<small>AUTOMATA WORKBENCH</small></span></div>
+  <div class="side-kicker">WORKSPACE</div><div class="side-link active">◈ &nbsp; DFA Designer</div>
+  <div class="side-bottom"><span class="live-dot"></span><div><b>Local session</b><small>No account or server required</small></div></div>
+</aside>
+<main class="main">
+<header class="header">
+ <div><div class="kicker">CSET302 / THEORY OF COMPUTATION</div><h1>Design. Simulate. Understand.</h1><p>Build a deterministic finite automaton and inspect how it processes strings.</p></div>
+ <div class="header-actions"><button class="button light" id="resetAll">Reset workspace</button><button class="button primary" id="loadExample">Load example ↗</button></div>
+</header>
+<div class="grid">
+<section class="column">
+ <article class="panel">
+  <div class="panel-title"><div><span class="number">01</span><div><h2>Define your DFA</h2><p>Set the components of the five-tuple M = (Q, Σ, δ, q₀, F).</p></div></div><span id="definitionBadge" class="badge neutral">Not applied</span></div>
+  <div class="fields">
+   <label>STATES (Q)<input id="states" value="q0, q1"><small>Comma-separated identifiers</small></label>
+   <label>ALPHABET (Σ)<input id="alphabet" value="0, 1"><small>Single-character symbols</small></label>
+   <label>INITIAL STATE (q₀)<select id="initial"></select><small>Starting state</small></label>
+   <label>ACCEPTING STATES (F)<input id="finals" value="q1"><small>Comma-separated identifiers</small></label>
+  </div>
+  <div class="section-rule"></div>
+  <div class="row-between"><div><b class="sub-title">Transition function</b><small class="muted">Each state-symbol pair must have exactly one destination.</small></div><button class="link-button" id="addRow">＋ Add row</button></div>
+  <div class="table-scroll"><table class="editor-table"><thead><tr><th>FROM</th><th>SYMBOL</th><th>TO</th><th></th></tr></thead><tbody id="transitionRows"></tbody></table></div>
+  <div id="validation" class="validation neutral">Apply the definition to validate completeness and determinism.</div>
+  <div class="row-between apply-row"><button id="apply" class="button secondary">Validate & apply DFA</button><span id="summary" class="muted mono">2 states · 2 symbols</span></div>
+ </article>
+ <article class="panel">
+  <div class="panel-title"><div><span class="number">02</span><div><h2>State diagram</h2><p>Initial state, accepting states and directed transitions.</p></div></div><div class="legend"><span><i class="initial-key"></i> Initial</span><span><i class="final-key"></i> Accepting</span></div></div>
+  <div class="diagram" id="diagram"><svg id="diagramSvg" viewBox="0 0 760 340" role="img" aria-label="DFA state diagram"></svg><div id="diagramPlaceholder">Apply a valid DFA to render its state diagram.</div></div>
+  <div class="diagram-foot"><span>Arrow direction indicates transition direction.</span><span>Double outline indicates an accepting state.</span></div>
+ </article>
+</section>
+<section class="column">
+ <article class="panel">
+  <div class="panel-title"><div><span class="number">03</span><div><h2>String simulator</h2><p>Run the input through your applied DFA.</p></div></div><span class="badge live">SIMULATION</span></div>
+  <label class="input-label">INPUT STRING (w)<input id="inputString" value="1011" autocomplete="off" spellcheck="false" placeholder="Enter input string"></label>
+  <div class="sim-actions"><button id="run" class="button primary">▶ Run all</button><button id="step" class="button secondary">Step next →</button></div>
+  <div id="result" class="result idle"><span class="result-symbol">◎</span><div><b>Ready</b><small>Run or step through the input string.</small></div></div>
+  <div class="row-between trace-head"><b>Execution trace</b><span id="stepCount" class="muted mono">0 STEPS</span></div>
+  <div id="trace" class="trace"><div class="empty-trace">The visited states will appear here.</div></div>
+  <div class="row-between trace-bottom"><button id="resetRun" class="link-button">↺ Reset run</button><span id="activeState" class="muted mono">Current state: —</span></div>
+ </article>
+ <article class="panel">
+  <div class="panel-title"><div><span class="number">04</span><div><h2>Transition table</h2><p>Generated from the validated transition function.</p></div></div></div>
+  <div class="table-scroll"><table id="matrix" class="matrix"><tbody><tr><td class="empty-cell">Apply a valid DFA to generate the table.</td></tr></tbody></table></div>
+ </article>
+ <aside class="note"><b>What does deterministic mean?</b><p>For every state and every symbol in the alphabet, exactly one next state is defined. Missing or duplicate transitions make the definition invalid.</p></aside>
+</section>
+</div>
+<footer><span>DFA STUDIO · Interactive learning tool for deterministic finite automata</span><span>CLIENT-SIDE · NO BACKEND REQUIRED</span></footer>
+</main></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="src/dfa-core.js"></script><script src="src/app.js"></script>
+</body></html>
